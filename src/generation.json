@@ -1,0 +1,75 @@
+{
+ "out_dir": ".",
+ "name": "SpaceDockerEventTap",
+ "guid": "dev.chris.eventforge.space_docker",
+ "variant": "LhNative",
+ "game": "space_docker",
+ "unity": "mono",
+ "active_game": "pc-SpaceDockerVR",
+ "managed_dir": "$(GameDir)/SDVR_Data/Managed",
+ "events": [
+  {
+   "index": 0,
+   "id": "ExplodableRocks.OnExplodeRocks",
+   "category": "impact",
+   "score": 0.88
+  },
+  {
+   "index": 1,
+   "id": "NukeCarrier.OnCrateExplode",
+   "category": "impact",
+   "score": 0.88
+  },
+  {
+   "index": 2,
+   "id": "LocomotionTeleport.DoTeleport",
+   "category": "movement",
+   "score": 0.78
+  },
+  {
+   "index": 3,
+   "id": "NukeDetonator.Explode",
+   "category": "impact",
+   "score": 0.74
+  },
+  {
+   "index": 4,
+   "id": "RaceManager.OnHitGate",
+   "category": "damage",
+   "score": 0.74
+  },
+  {
+   "index": 5,
+   "id": "MissileLauncher.Detonate",
+   "category": "impact",
+   "score": 0.69
+  },
+  {
+   "index": 6,
+   "id": "MissileLauncher.OnTriggerDown",
+   "category": "impact",
+   "score": 0.68
+  },
+  {
+   "index": 7,
+   "id": "MissionTrigger.Trigger",
+   "category": "impact",
+   "score": 0.68
+  }
+ ],
+ "player": null,
+ "runtime_files": [
+  "Evt.cs",
+  "Expr.cs",
+  "JsonShim.cs",
+  "LhClient.cs",
+  "Mapping.cs",
+  "NativeMapping.cs",
+  "NativeSink.cs",
+  "Protocol.cs",
+  "Runtime.cs",
+  "Sink.cs"
+ ],
+ "build": "dotnet build SpaceDockerEventTap.csproj -c Release -p:Variant=LhNative",
+ "dll": "dist/LhNative/SpaceDockerEventTap.dll"
+}

@@ -1,0 +1,359 @@
+{
+  "schema": "eventforge.mapping/1",
+  "note": "Clean-room LHFX v0.1 DRAFT for Space Docker VR (Steam appid 1728830, Unity Mono, BepInEx 5.4.23.2). No TrueGear mod exists for this game (not in catalogue): original first-pass design from EventForge's event extraction of the game's own Assembly-CSharp.dll (mono-dump). Space cargo-flight game: missile/limpet launch and detonation, exploding rocks/crates, nuke detonator, gate hit, teleport, mission trigger. Game has no player health. Omitted: Rewired/HOTAS config UI, level scripts, leaderboards.",
+  "rules": [
+    {
+      "on": "MissileLauncher.OnTriggerDown",
+      "when": "",
+      "cooldown_ms": 150,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SpaceDockerMissileLaunch",
+          "name": "Launch missile / limpet",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 7,
+          "target_bus": "WEAPON_RECOIL",
+          "tags": [
+            "combat",
+            "launch"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.40"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 2,
+              "decay_ms": 150,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "MissileLauncher.Detonate",
+      "when": "",
+      "cooldown_ms": 300,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SpaceDockerMissileDetonate",
+          "name": "Missile detonates",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 8,
+          "target_bus": "ENVIRONMENT",
+          "tags": [
+            "explosion"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.70"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 0,
+              "decay_ms": 400,
+              "sustain_level": 0.25,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "ExplodableRocks.OnExplodeRocks",
+      "when": "",
+      "cooldown_ms": 300,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SpaceDockerRockExplode",
+          "name": "Rocks explode",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 8,
+          "target_bus": "ENVIRONMENT",
+          "tags": [
+            "explosion"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.60"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 0,
+              "decay_ms": 350,
+              "sustain_level": 0.2,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "NukeCarrier.OnCrateExplode",
+      "when": "",
+      "cooldown_ms": 400,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SpaceDockerCrateExplode",
+          "name": "Crate explodes",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 9,
+          "target_bus": "ENVIRONMENT",
+          "tags": [
+            "explosion"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.75"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 0,
+              "decay_ms": 450,
+              "sustain_level": 0.25,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "NukeDetonator.Explode",
+      "when": "",
+      "cooldown_ms": 800,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SpaceDockerNukeDetonate",
+          "name": "Nuke detonation",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "ENVIRONMENT",
+          "tags": [
+            "explosion"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.90"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 0,
+              "decay_ms": 600,
+              "sustain_level": 0.3,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "RaceManager.OnHitGate",
+      "when": "",
+      "cooldown_ms": 150,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SpaceDockerGateHit",
+          "name": "Hit race gate",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 7,
+          "target_bus": "CRITICAL_IMPACT",
+          "tags": [
+            "impact"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.45"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 0,
+              "decay_ms": 180,
+              "sustain_level": 0.15,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "LocomotionTeleport.DoTeleport",
+      "when": "",
+      "cooldown_ms": 300,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SpaceDockerTeleport",
+          "name": "Teleport step",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 3,
+          "target_bus": "UI_FEEDBACK",
+          "tags": [
+            "movement"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.15"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 10,
+              "decay_ms": 140,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "MissionTrigger.Trigger",
+      "when": "",
+      "cooldown_ms": 200,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SpaceDockerMissionTrigger",
+          "name": "Mission trigger",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 4,
+          "target_bus": "UI_FEEDBACK",
+          "tags": [
+            "mission"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.25"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 5,
+              "decay_ms": 150,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

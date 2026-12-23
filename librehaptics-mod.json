@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-SpaceDockerVR",
+  "name": "Space Docker VR",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics haptics for Space Docker VR (Steam appid 1728830, Unity Mono). EventForge-generated BepInEx plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + SHM). 8 hooks, 8 LHFX rules, 8 effect tags: Launch missile / limpet, Missile detonates, Rocks explode, Crate explodes, Nuke detonation, Hit race gate, Teleport step, Mission trigger",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 1728830,
+      "steamFolderName": "Space Docker VR",
+      "executableNames": [
+        "SDVR.exe"
+      ],
+      "protonSupport": "proton",
+      "installPathHints": [
+        "steamapps/common/Space Docker VR"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-SpaceDockerVR/releases",
+      "modLoader": "bepinex",
+      "note": "EventForge BepInEx 5 (Mono) plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + Windows SHM ring; SendSetActiveGame at startup; FNV-1a effect_hash per effect tag so .lhfxpack overrides work). 8 hooks, 8 LHFX rules. Requires BepInEx 5.4.x x64 already installed in the game folder; the zip carries only SpaceDockerEventTap.dll, dropped into BepInEx/plugins. Transport.Host/Port/UseSharedMemory/ActiveGame and the mapping path live in BepInEx/config/dev.chris.eventforge.space_docker.cfg.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "BepInEx/plugins",
+            "fileName": "SpaceDockerEventTap.dll"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "SpaceDockerEventTap-0.1.0-beta.zip",
+            "assetPattern": "SpaceDockerEventTap-*.zip",
+            "targetPath": "BepInEx/plugins",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-SpaceDockerVR/releases/download/v0.1.0-beta/SpaceDockerEventTap-0.1.0-beta.zip",
+            "sha256": "2efcd23ff3b209135a0dab940813cef8ad35a039d36a2a552d3dada1c64783f4",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "BepInEx/plugins",
+            "fileName": "SpaceDockerEventTap.dll"
+          },
+          {
+            "path": "BepInEx/plugins",
+            "fileName": "Newtonsoft.Json.dll"
+          }
+        ],
+        "deleteFolders": [
+          "BepInEx/config/EventForge/SpaceDockerEventTap"
+        ]
+      }
+    }
+  }
+}
